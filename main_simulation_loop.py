@@ -110,6 +110,7 @@ def run_co_simulation(
             "base_total_kw": base_telemetry["total_power_kw"],
             "base_step_kwh": base_telemetry["step_kwh"],
             "base_cum_kwh": base_telemetry["cum_kwh"],
+            "base_cum_hvac_kwh": base_telemetry.get("cum_hvac_kwh", 0.0),
             "base_cum_cost": base_telemetry["cum_cost_usd"],
 
             # AI Metrics (Room A, B, C, D Full Telemetry)
@@ -122,6 +123,7 @@ def run_co_simulation(
             "ai_ra_co2": ai_telemetry["zones"]["Room_A"]["co2"],
             "ai_ra_pm25": ai_telemetry["zones"]["Room_A"]["pm25"],
             "ai_ra_occ": ai_telemetry["zones"]["Room_A"]["occupancy"],
+            "ai_ra_power": ai_telemetry["zones"]["Room_A"]["total_kw"],
             
             "ai_rb_temp": ai_telemetry["zones"]["Room_B"]["temp"],
             "ai_rb_rh": ai_telemetry["zones"]["Room_B"]["rh"],
@@ -129,6 +131,7 @@ def run_co_simulation(
             "ai_rb_co2": ai_telemetry["zones"]["Room_B"]["co2"],
             "ai_rb_pm25": ai_telemetry["zones"]["Room_B"]["pm25"],
             "ai_rb_occ": ai_telemetry["zones"]["Room_B"]["occupancy"],
+            "ai_rb_power": ai_telemetry["zones"]["Room_B"]["total_kw"],
 
             "ai_rc_temp": ai_telemetry["zones"]["Room_C"]["temp"] if "Room_C" in ai_telemetry["zones"] else 26.5,
             "ai_rc_rh": ai_telemetry["zones"]["Room_C"]["rh"] if "Room_C" in ai_telemetry["zones"] else 58.0,
@@ -136,6 +139,7 @@ def run_co_simulation(
             "ai_rc_co2": ai_telemetry["zones"]["Room_C"]["co2"] if "Room_C" in ai_telemetry["zones"] else 850.0,
             "ai_rc_pm25": ai_telemetry["zones"]["Room_C"]["pm25"] if "Room_C" in ai_telemetry["zones"] else 38.0,
             "ai_rc_occ": ai_telemetry["zones"]["Room_C"]["occupancy"] if "Room_C" in ai_telemetry["zones"] else True,
+            "ai_rc_power": ai_telemetry["zones"]["Room_C"]["total_kw"] if "Room_C" in ai_telemetry["zones"] else 0.9,
 
             "ai_rd_temp": ai_telemetry["zones"]["Room_D"]["temp"] if "Room_D" in ai_telemetry["zones"] else 23.8,
             "ai_rd_rh": ai_telemetry["zones"]["Room_D"]["rh"] if "Room_D" in ai_telemetry["zones"] else 46.0,
@@ -143,11 +147,13 @@ def run_co_simulation(
             "ai_rd_co2": ai_telemetry["zones"]["Room_D"]["co2"] if "Room_D" in ai_telemetry["zones"] else 450.0,
             "ai_rd_pm25": ai_telemetry["zones"]["Room_D"]["pm25"] if "Room_D" in ai_telemetry["zones"] else 15.0,
             "ai_rd_occ": ai_telemetry["zones"]["Room_D"]["occupancy"] if "Room_D" in ai_telemetry["zones"] else False,
+            "ai_rd_power": ai_telemetry["zones"]["Room_D"]["total_kw"] if "Room_D" in ai_telemetry["zones"] else 0.0,
 
             "ai_hvac_kw": ai_telemetry["hvac_power_kw"],
             "ai_total_kw": ai_telemetry["total_power_kw"],
             "ai_step_kwh": ai_telemetry["step_kwh"],
             "ai_cum_kwh": ai_telemetry["cum_kwh"],
+            "ai_cum_hvac_kwh": ai_telemetry.get("cum_hvac_kwh", 0.0),
             "ai_cum_cost": ai_telemetry["cum_cost_usd"],
             "ai_action_taken": ai_action.get("action", "idle"),
             "ai_latency_ms": ai_action.get("execution_latency_ms", 0.0),

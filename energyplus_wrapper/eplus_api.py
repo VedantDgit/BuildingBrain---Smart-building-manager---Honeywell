@@ -293,11 +293,24 @@ class EnergyPlusBuildingSimulator:
             rh_delta = 0.2 * occ_count - (0.4 if apps["ac"]["state"] else 0.0)
             z_data["rh"] = max(35.0, min(75.0, z_data["rh"] + rh_delta))
 
-            # Power Draw Calculation (kW)
-            ac_kw = apps["ac"]["power_kw"] if apps["ac"]["state"] else 0.0
+            # Dynamic Power Draw Calculation (kW) - Modulated by thermal load & AQI
+            if apps["ac"]["state"]:
+                thermal_delta = max(0.0, new_temp - 22.0)
+                outdoor_load = max(0.0, outdoor_temp - 25.0) / 12.0
+                ac_factor = 0.65 + 0.25 * min(1.5, thermal_delta / 2.5) + 0.10 * min(1.0, outdoor_load)
+                tick_var = 0.03 * math.sin(self.step_counter * 0.4)
+                ac_kw = apps["ac"]["power_kw"] * max(0.45, min(1.35, ac_factor + tick_var))
+            else:
+                ac_kw = 0.0
+
             fan_kw = (apps["fan"]["power_kw"] * max(1, apps["fan"]["speed"]) / 2.0) if apps["fan"]["state"] else 0.0
             light_kw = apps["light"]["power_kw"] if apps["light"]["state"] else 0.0
-            purifier_kw = (apps["purifier"]["power_kw"] * max(1, apps["purifier"]["speed"]) / 2.0) if apps["purifier"]["state"] else 0.0
+
+            if apps["purifier"]["state"]:
+                aqi_factor = 0.50 + 0.50 * min(1.5, max(0.2, z_data["pm25"] / 30.0))
+                purifier_kw = (apps["purifier"]["power_kw"] * aqi_factor)
+            else:
+                purifier_kw = 0.0
 
             room_hvac_kw = ac_kw
             room_base_kw = fan_kw + light_kw + purifier_kw
