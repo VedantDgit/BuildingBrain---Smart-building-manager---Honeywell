@@ -195,8 +195,9 @@ def run_co_simulation(
     }
 
     # Save exports
-    csv_path = "v:/Honeywell/simulation_results.csv"
-    json_path = "v:/Honeywell/simulation_summary.json"
+    ROOT_DIR = Path(__file__).resolve().parent
+    csv_path = ROOT_DIR / "simulation_results.csv"
+    json_path = ROOT_DIR / "simulation_summary.json"
     df.to_csv(csv_path, index=False)
     with open(json_path, "w") as f:
         json.dump(summary, f, indent=2)

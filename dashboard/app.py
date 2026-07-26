@@ -15,7 +15,7 @@ if str(ROOT_DIR) not in sys.path:
 
 st.set_page_config(
     page_title="BUILDINGBRAIN - Physical AI Smart BMS",
-    page_icon="v:/Honeywell/buildingbrain_logo.png",
+    page_icon=str(ROOT_DIR / "buildingbrain_logo.png"),
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -571,7 +571,7 @@ if "sim_tick" not in st.session_state:
     st.session_state.sim_tick = 1
 
 def get_idf_download_link():
-    idf_path = "v:/Honeywell/ai_controlled_building.idf"
+    idf_path = str(ROOT_DIR / "ai_controlled_building.idf")
     if os.path.exists(idf_path):
         with open(idf_path, "r") as f:
             idf_text = f.read()
@@ -593,7 +593,7 @@ def get_idf_download_link():
 
 
 def get_pdf_download_link():
-    pdf_path = "v:/Honeywell/PRESENTATION.pdf"
+    pdf_path = str(ROOT_DIR / "PRESENTATION.pdf")
     if not os.path.exists(pdf_path):
         try:
             from generate_pdf_report import create_buildingbrain_pdf

@@ -7,13 +7,17 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, Image
 
 
-def create_buildingbrain_pdf(output_path: str = "v:/Honeywell/PRESENTATION.pdf"):
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def create_buildingbrain_pdf(output_path: str = None):
     """
     Generates official BUILDINGBRAIN PoC PDF Report for Honeywell Campus Connect Hackathon.
     Includes BUILDINGBRAIN logo graphic header, Quantitative Performance Comparison table, and AI Decision Log.
     """
-    results_path = "v:/Honeywell/simulation_results.csv"
-    summary_path = "v:/Honeywell/simulation_summary.json"
+    if output_path is None:
+        output_path = os.path.join(ROOT_DIR, "PRESENTATION.pdf")
+    results_path = os.path.join(ROOT_DIR, "simulation_results.csv")
+    summary_path = os.path.join(ROOT_DIR, "simulation_summary.json")
     
     if os.path.exists(summary_path):
         with open(summary_path, 'r') as f:
@@ -106,7 +110,7 @@ def create_buildingbrain_pdf(output_path: str = "v:/Honeywell/PRESENTATION.pdf")
     story = []
 
     # 1. Header Banner with BUILDINGBRAIN Graphic Logo Image
-    logo_png_path = "v:/Honeywell/buildingbrain_logo.png"
+    logo_png_path = os.path.join(ROOT_DIR, "buildingbrain_logo.png")
     if not os.path.exists(logo_png_path):
         from generate_logo_png import draw_logo
         draw_logo(logo_png_path)

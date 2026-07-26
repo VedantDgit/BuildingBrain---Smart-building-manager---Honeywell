@@ -5,10 +5,14 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
 
-def generate_presentation_pdf(output_pdf: str = "v:/Honeywell/PRESENTATION.pdf"):
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def generate_presentation_pdf(output_pdf: str = None):
     """
     Generates a presentation PDF deck from PRESENTATION.md slides.
     """
+    if output_pdf is None:
+        output_pdf = os.path.join(ROOT_DIR, "PRESENTATION.pdf")
     print(f"Building Presentation PDF: {output_pdf} ...")
     doc = SimpleDocTemplate(
         output_pdf,

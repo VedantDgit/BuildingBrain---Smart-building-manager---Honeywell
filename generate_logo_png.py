@@ -1,6 +1,11 @@
+import os
 from PIL import Image, ImageDraw
 
-def draw_logo(path="v:/Honeywell/buildingbrain_logo.png"):
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def draw_logo(path=None):
+    if path is None:
+        path = os.path.join(ROOT_DIR, "buildingbrain_logo.png")
     img = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     
