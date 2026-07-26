@@ -15,16 +15,16 @@
 
 | Metric Parameter | Standard Baseline BMS | Physical AI Agent BMS | Quantifiable Improvement |
 | :--- | :--- | :--- | :--- |
-| **Total Electricity Consumed (kWh)** | 166.03 kWh | **43.62 kWh** | **73.73% Energy Reduction** ⚡ |
-| **Total Operating Cost ($ USD)** | $35.15 USD | **$10.27 USD** | **70.78% Cost Savings** 💰 |
-| **Peak Electrical Demand (kW)** | 6.92 kW | **4.12 kW** | **40.46% Demand Shaved** 📉 |
-| **Comfort Violations (Timesteps)** | 132 timesteps | **110 timesteps** | **16.67% Comfort Improvement** 🛋️ |
-| **Indoor PM2.5 Air Quality** | Unmanaged | **27.4 µg/m³ (Safe)** | **Active Air Purification** 🌿 |
-| **Mean Control Decision Latency** | N/A | **0.03 ms** | **Sub-millisecond Caching & Guardrails** ⚡ |
+| **Total Electricity Consumed (kWh)** | 166.03 kWh | **43.62 kWh** | **73.73% Energy Reduction**  |
+| **Total Operating Cost ($ USD)** | $35.15 USD | **$10.27 USD** | **70.78% Cost Savings**  |
+| **Peak Electrical Demand (kW)** | 6.92 kW | **4.12 kW** | **40.46% Demand Shaved**  |
+| **Comfort Violations (Timesteps)** | 132 timesteps | **110 timesteps** | **16.67% Comfort Improvement**  |
+| **Indoor PM2.5 Air Quality** | Unmanaged | **27.4 µg/m³ (Safe)** | **Active Air Purification**  |
+| **Mean Control Decision Latency** | N/A | **0.03 ms** | **Sub-millisecond Caching & Guardrails**  |
 
 ---
 
-## 🏗️ System Architecture & Workflow
+##  System Architecture & Workflow
 
 ```
                         ┌──────────────────────────────────────────────┐
@@ -70,7 +70,7 @@
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```
 v:\Honeywell\
@@ -143,7 +143,7 @@ python build_presentation_pdf.py
 
 ---
 
-## ⚡ Key Technical Innovations
+##  Key Technical Innovations
 
 1. **Closed-Loop Thermodynamic Control**: Continuous real-time telemetry extraction and setpoint actuation across multi-zone digital twin environments.
 2. **Thermal Mass Pre-Cooling Strategy**: Leverages building envelope thermal inertia by pre-cooling occupied zones to lower setpoints during off-peak tariff hours prior to peak utility rates ($0.38/kWh).
