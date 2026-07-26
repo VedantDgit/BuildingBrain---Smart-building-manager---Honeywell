@@ -474,6 +474,60 @@ div[data-testid="stHorizontalBlock"] {
     font-size: 0.62rem;
     color: #38bdf8;
 }
+
+/* Responsive Layout Media Queries for Mobile, Tablet, and Laptop */
+@media screen and (max-width: 1024px) {
+    .top-header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 14px;
+    }
+    .metric-card-top {
+        height: auto;
+        min-height: 70px;
+        padding: 8px 10px;
+    }
+    .metric-val {
+        font-size: 1.3rem;
+    }
+    .floorplan-rooms-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .shared-wall-divider {
+        width: 100%;
+        height: 6px;
+        margin: 6px 0;
+    }
+    .shared-wall-label {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    div[data-testid="stHorizontalBlock"] {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+    .metric-card-top {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+    .sensor-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .comp-table {
+        font-size: 0.7rem;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
