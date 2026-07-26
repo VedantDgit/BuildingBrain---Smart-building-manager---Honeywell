@@ -12,6 +12,8 @@
 **Demo Video Link** : (https://drive.google.com/file/d/1WH_iMNir-HtBPyW67Sc3pVxwQng2ubLm/view?usp=sharing)
 
 **StreamLit Deployment** : (https://buildingbrain---smart-building-manager---honeywell-ktudo8fytda.streamlit.app/)
+
+**PPT Presentation** : (https://docs.google.com/presentation/d/1m5ttZNKJHBCxJVAHtmIcM_iR3nJ_gY3Z/edit?slide=id.p6#slide=id.p6)
 ---
 
 ##  Quantitative Performance & Savings Summary (24-Hour Co-Simulation Horizon)
