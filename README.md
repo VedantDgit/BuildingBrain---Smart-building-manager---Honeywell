@@ -84,7 +84,6 @@ v:\Honeywell\
 ├── PRESENTATION.pdf              # Generated executive presentation slides deck
 ├── build_presentation_pdf.py     # PDF presentation slide deck generator
 ├── generate_pdf_report.py        # Executive report generator
-├── generate_logo_png.py          # Brand asset generator
 ├── agent_brain/                  # Autonomous Physical AI Agent system
 │   ├── llm_agent.py              # Decision logic, room coordination & rule-based fallbacks
 │   ├── tools.py                  # Standard tool definitions and schemas
@@ -101,7 +100,7 @@ v:\Honeywell\
 
 ---
 
-## 🚀 Getting Started & Execution Guide
+##  Getting Started & Execution Guide
 
 ### 1. Installation
 Clone the repository and install the dependencies:
@@ -134,14 +133,9 @@ Inspect and execute MCP tools:
 python mcp_server/building_mcp_server.py
 ```
 
-### 5. Generate Presentation Slide Deck PDF
-Build the PDF presentation slide deck:
-```bash
-python build_presentation_pdf.py
-```
-*Output: Creates `PRESENTATION.pdf` with executive metrics, diagrams, and financial analysis.*
 
----
+
+
 
 ##  Key Technical Innovations
 
