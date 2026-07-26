@@ -400,6 +400,28 @@ div[data-testid="stHorizontalBlock"] {
     border-radius: 50%;
     background-color: #475569;
 }
+.status-tag-on {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 1px 5px;
+    border-radius: 3px;
+    line-height: 1;
+}
+.status-tag-off {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: #64748b;
+    background: rgba(100, 116, 139, 0.1);
+    border: 1px solid rgba(100, 116, 139, 0.2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    line-height: 1;
+}
 
 /* Decision Cards Timeline */
 .decision-timeline {
@@ -799,6 +821,13 @@ with tab_main:
             rd_light_on = rd_occ
             rd_pur_on = (rd_pm25 > 35.0)
 
+        def render_device_pill(name, is_on):
+            act_cls = "device-active" if is_on else ""
+            tag_cls = "status-tag-on" if is_on else "status-tag-off"
+            tag_txt = "ON" if is_on else "OFF"
+            dot_cls = "pulse-dot" if is_on else "off-dot"
+            return f'<div class="device-pill {act_cls}"><span>{name}</span><div style="display:flex; align-items:center; gap:5px;"><span class="{tag_cls}">{tag_txt}</span><div class="{dot_cls}"></div></div></div>'
+
         floorplan_html = f"""<div class="panel-box">
 <div class="panel-title">
 <span>[ DYNAMIC 4-ROOM FLOOR PLAN WITH SHARED HEAT EXCHANGE WALLS ]</span>
@@ -822,10 +851,10 @@ with tab_main:
 </div>
 <div style="font-size:0.62rem; color:#64748b; font-family:'Fira Code';">APPLIANCES STATUS:</div>
 <div class="device-status-grid">
-<div class="device-pill { 'device-active' if ra_ac_on else '' }"><span>AC</span><div class="{ 'pulse-dot' if ra_ac_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if ra_fan_on else '' }"><span>FAN (SPD 2)</span><div class="{ 'pulse-dot' if ra_fan_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if ra_light_on else '' }"><span>LIGHT</span><div class="{ 'pulse-dot' if ra_light_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if ra_pur_on else '' }"><span>PURIFIER</span><div class="{ 'pulse-dot' if ra_pur_on else 'off-dot' }"></div></div>
+{render_device_pill("AC", ra_ac_on)}
+{render_device_pill("FAN (SPD 2)", ra_fan_on)}
+{render_device_pill("LIGHT", ra_light_on)}
+{render_device_pill("PURIFIER", ra_pur_on)}
 </div>
 </div>
 
@@ -850,10 +879,10 @@ with tab_main:
 </div>
 <div style="font-size:0.62rem; color:#64748b; font-family:'Fira Code';">APPLIANCES STATUS:</div>
 <div class="device-status-grid">
-<div class="device-pill { 'device-active' if rb_ac_on else '' }"><span>AC</span><div class="{ 'pulse-dot' if rb_ac_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rb_fan_on else '' }"><span>FAN</span><div class="{ 'pulse-dot' if rb_fan_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rb_light_on else '' }"><span>LIGHT</span><div class="{ 'pulse-dot' if rb_light_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rb_pur_on else '' }"><span>PURIFIER</span><div class="{ 'pulse-dot' if rb_pur_on else 'off-dot' }"></div></div>
+{render_device_pill("AC", rb_ac_on)}
+{render_device_pill("FAN", rb_fan_on)}
+{render_device_pill("LIGHT", rb_light_on)}
+{render_device_pill("PURIFIER", rb_pur_on)}
 </div>
 </div>
 </div>
@@ -877,10 +906,10 @@ with tab_main:
 </div>
 <div style="font-size:0.62rem; color:#64748b; font-family:'Fira Code';">APPLIANCES STATUS:</div>
 <div class="device-status-grid">
-<div class="device-pill { 'device-active' if rc_ac_on else '' }"><span>AC</span><div class="{ 'pulse-dot' if rc_ac_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rc_fan_on else '' }"><span>FAN (EXHAUST)</span><div class="{ 'pulse-dot' if rc_fan_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rc_light_on else '' }"><span>LIGHT</span><div class="{ 'pulse-dot' if rc_light_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rc_pur_on else '' }"><span>PURIFIER</span><div class="{ 'pulse-dot' if rc_pur_on else 'off-dot' }"></div></div>
+{render_device_pill("AC", rc_ac_on)}
+{render_device_pill("FAN (EXHAUST)", rc_fan_on)}
+{render_device_pill("LIGHT", rc_light_on)}
+{render_device_pill("PURIFIER", rc_pur_on)}
 </div>
 </div>
 
@@ -905,10 +934,10 @@ with tab_main:
 </div>
 <div style="font-size:0.62rem; color:#64748b; font-family:'Fira Code';">APPLIANCES STATUS:</div>
 <div class="device-status-grid">
-<div class="device-pill { 'device-active' if rd_ac_on else '' }"><span>AC</span><div class="{ 'pulse-dot' if rd_ac_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rd_fan_on else '' }"><span>FAN</span><div class="{ 'pulse-dot' if rd_fan_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rd_light_on else '' }"><span>LIGHT</span><div class="{ 'pulse-dot' if rd_light_on else 'off-dot' }"></div></div>
-<div class="device-pill { 'device-active' if rd_pur_on else '' }"><span>PURIFIER</span><div class="{ 'pulse-dot' if rd_pur_on else 'off-dot' }"></div></div>
+{render_device_pill("AC", rd_ac_on)}
+{render_device_pill("FAN", rd_fan_on)}
+{render_device_pill("LIGHT", rd_light_on)}
+{render_device_pill("PURIFIER", rd_pur_on)}
 </div>
 </div>
 </div>
