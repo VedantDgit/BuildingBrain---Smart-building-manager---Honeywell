@@ -10,6 +10,8 @@
 **BUILDINGBRAIN** is an operational **Physical AI Proof-of-Concept (PoC)** that automates smart building operations through an autonomous closed-loop control pipeline. Utilizing **EnergyPlus** as the thermodynamic digital twin engine and an **Autonomous LLM Agent & MCP Server** as the operational brain, the system continuously ingests real-time multi-zone sensor telemetry (Zone Temperatures, Relative Humidity, Occupancy, PM2.5, and CO2 levels), evaluates Time-of-Use (TOU) utility tariff schedules, and injects optimal HVAC & air purification control actions back into EnergyPlus to achieve significant energy and financial cost reductions.
 
 **Demo Video Link** : (https://drive.google.com/file/d/1WH_iMNir-HtBPyW67Sc3pVxwQng2ubLm/view?usp=sharing)
+
+**StreamLit Deployment** : (https://buildingbrain---smart-building-manager---honeywell-ktudo8fytda.streamlit.app/)
 ---
 
 ##  Quantitative Performance & Savings Summary (24-Hour Co-Simulation Horizon)
