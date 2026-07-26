@@ -1,4 +1,4 @@
-# 🏢 BUILDINGBRAIN: Autonomous Physical AI Smart Building Operations
+#  BUILDINGBRAIN: Autonomous Physical AI Smart Building Operations
 ### *EnergyPlus Digital Twin + LLM / MCP Closed-Loop Autonomous Control Pipeline*
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
@@ -11,7 +11,7 @@
 
 ---
 
-## 📊 Quantitative Performance & Savings Summary (24-Hour Co-Simulation Horizon)
+##  Quantitative Performance & Savings Summary (24-Hour Co-Simulation Horizon)
 
 | Metric Parameter | Standard Baseline BMS | Physical AI Agent BMS | Quantifiable Improvement |
 | :--- | :--- | :--- | :--- |
