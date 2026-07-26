@@ -552,16 +552,16 @@ div[data-testid="stHorizontalBlock"] {
 
 /* Anti-Blinking / Anti-Flicker Rules for Real-Time Plotly Streamlit Charts */
 [data-testid="stPlotlyChart"],
+[data-testid="stPlotlyChart"] iframe,
+[data-testid="stPlotlyChart"] > div,
 .stPlotlyChart,
-div[data-testid="stElementContainer"] {
+.js-plotly-plot,
+.plot-container,
+div[data-testid="stElementContainer"],
+div[data-testid="stVerticalBlock"] {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
-}
-
-div[data-testid="stPlotlyChart"] > div {
-    animation: none !important;
-    transition: none !important;
 }
 
 iframe {
@@ -1189,8 +1189,7 @@ with tab_main:
             mode="lines", name="Static Baseline", line=dict(color="#94a3b8", width=1.5, dash="dash")
         ))
         fig_cum.update_layout(
-            uirevision="bms_fixed_revision",
-            datarevision=str(st.session_state.sim_tick),
+            uirevision=True,
             template="plotly_dark",
             paper_bgcolor="#090d14",
             plot_bgcolor="#04070c",
@@ -1205,7 +1204,6 @@ with tab_main:
         st.plotly_chart(
             fig_cum,
             use_container_width=True,
-            key="plotly_cum_chart",
             config={'displayModeBar': False, 'responsive': True, 'staticPlot': False}
         )
 
@@ -1224,8 +1222,7 @@ with tab_main:
             mode="lines", name="Room A PM2.5 (µg/m³)", line=dict(color="#eab308", width=1.5, dash="dot")
         ))
         fig_env.update_layout(
-            uirevision="bms_fixed_revision",
-            datarevision=str(st.session_state.sim_tick),
+            uirevision=True,
             template="plotly_dark",
             paper_bgcolor="#090d14",
             plot_bgcolor="#04070c",
@@ -1240,7 +1237,6 @@ with tab_main:
         st.plotly_chart(
             fig_env,
             use_container_width=True,
-            key="plotly_env_chart",
             config={'displayModeBar': False, 'responsive': True, 'staticPlot': False}
         )
 
